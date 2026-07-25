@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AZV Ledger</title>
+<meta name="theme-color" content="#1B2A4A" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">AZV</div>
+    <div class="brand-name">Ledger</div>
+  </div>
+  <div class="sync-badge" id="sync-badge"></div>
+</div>
+
+<main id="main"></main>
+
+<button class="fab" id="fab-add" title="Add transaction">+</button>
+
+<nav class="bottomnav">
+  <button class="navbtn" data-route="dashboard" onclick="location.hash='dashboard'"><span class="navicon">⌂</span>Home</button>
+  <button class="navbtn" data-route="transactions" onclick="location.hash='transactions'"><span class="navicon">≡</span>Transactions</button>
+  <button class="navbtn" data-route="accounts" onclick="location.hash='accounts'"><span class="navicon">▤</span>Accounts</button>
+  <button class="navbtn" data-route="budgets" onclick="location.hash='budgets'"><span class="navicon">◎</span>Budgets</button>
+  <button class="navbtn" data-route="reports" onclick="location.hash='reports'"><span class="navicon">◔</span>Reports</button>
+  <button class="navbtn" data-route="calendar" onclick="location.hash='calendar'"><span class="navicon">▦</span>Calendar</button>
+  <button class="navbtn" data-route="settings" onclick="location.hash='settings'"><span class="navicon">⚙</span>Settings</button>
+</nav>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/drive.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/views.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.getElementById('fab-add').addEventListener('click', () => App.openTransactionModal(null));
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
